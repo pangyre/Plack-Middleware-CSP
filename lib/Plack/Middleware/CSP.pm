@@ -39,7 +39,7 @@ package Plack::Middleware::CSP 0.03 {
                 # Content type?!? Restrict to… sane values? text, html…?
                 s/\Q$token/$nonce/g for @{ $res->[2] };
             }
-            $h->set("content-security-protocol" => $self->_csp->header );
+            $h->set("Content-Security-Policy" => $self->_csp->header );
          });
     }
     1;

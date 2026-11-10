@@ -1,7 +1,10 @@
 Revision history for Plack-Middleware-CSP
 
-0.03    …
-        - …
+0.03    20261110
+        - Fixed the response header name: it was "content-security-protocol",
+          which no browser reads, so the policy was never enforced. It is now
+          "Content-Security-Policy" ("policy", not "protocol"). Reported by
+          lmasarati as github issue #1.
 
 0.02    20220630
         - Added reference to older version on github by Leon Timmermans.
