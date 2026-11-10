@@ -1,6 +1,6 @@
 use 5.014;
 
-package Plack::Middleware::CSP 0.03 {
+package Plack::Middleware::CSP 0.04 {
     use utf8;
     use strict;
     use warnings;

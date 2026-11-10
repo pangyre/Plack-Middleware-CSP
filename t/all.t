@@ -48,7 +48,7 @@ subtest "Test first synopsis: baseline setup" => sub {
           like $res->header("Content-Security-Policy"), qr/default-src 'self'/,
               q{Header contains "default-src 'self'"};
 
-          my ( $nonce ) = $res->header("Content-Security-Policy") =~ /nonce-([a-f0-9]+)/;
+          my ( $nonce ) = $res->header("Content-Security-Policy") =~ /'nonce-([^']+)'/;
 
           ok $nonce, "Got nonce out of the Content-Security-Policy header";
 
@@ -74,7 +74,7 @@ subtest "Test second synopsis: nonce_template_token" => sub {
           like $res->header("Content-Security-Policy"), qr/default-src 'self'/,
               q{Header contains "default-src 'self'"};
 
-          my ( $nonce ) = $res->header("Content-Security-Policy") =~ /nonce-([a-f0-9]+)/;
+          my ( $nonce ) = $res->header("Content-Security-Policy") =~ /'nonce-([^']+)'/;
 
           ok $nonce, "Got nonce out of the Content-Security-Policy header";
 

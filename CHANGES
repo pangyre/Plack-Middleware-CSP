@@ -1,5 +1,13 @@
 Revision history for Plack-Middleware-CSP
 
+0.04    20261110
+        - Fixed the test's nonce extraction: it assumed lowercase hex, but
+          HTTP::CSPHeader changed the nonce to a longer mixed-case form in
+          v0.4.0 (2024-12-17), so the pattern matched nothing and the test
+          failed 2 of 4 subtests on CPAN Testers. It now captures the quoted
+          nonce value, which fits any format. Surfaced by CPAN Testers report
+          5cb3cd5a-aa39-11f1-8dda-882129416618.
+
 0.03    20261110
         - Fixed the response header name: it was "content-security-protocol",
           which no browser reads, so the policy was never enforced. It is now
