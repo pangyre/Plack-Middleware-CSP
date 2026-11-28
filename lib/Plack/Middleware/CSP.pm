@@ -19,7 +19,6 @@ package Plack::Middleware::CSP 0.04 {
             policy => delete $self->{policy},
             nonces_for => delete $self->{nonces_for},
             );
-
         $self;
     }
 
@@ -56,6 +55,8 @@ __DATA__
 Plack::Middleware::CSP - Apply L<HTTP::CSPHeader> to your psgi application.
 
 =head1 Synopsis
+
+File C<app.psgi>.
 
  use utf8;
  use strict;
@@ -127,15 +128,6 @@ target content type. Adding it into our synopsis–
      mount "/" => $app;
  };
 
-=head1 RFC
-
-I put this together just to work on some security testing for myself.
-It's alpha, unreviewed code, only tested on simplistic cases. It
-almost certainly has bugs.
-
-Please submit any patches, tests, feedback, or issues through its
-repo, L<https://github.com/pangyre/Plack-Middleware-CSP/issues>.
-
 =head1 See Also
 
 The excellent Leon Timmermans took a stab at this quite a few years
@@ -152,14 +144,10 @@ Ashley Pond V, C<< <ashley@cpan.org> >>.
 
 =head1 License
 
-©2022 Ashley Pond V. This program is free software; you can
+©2022–2026 Ashley Pond V. This program is free software; you can
 redistribute it and modify it under the same terms as Perl itself.
 
 See L<http://dev.perl.org/licenses/artistic.html>.
 
 =cut
-
-To do–
-
-csp-report => {}
 
